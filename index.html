@@ -271,7 +271,7 @@ p.vide{text-align:center;color:#6b6b72;font-size:18px}
 <section class="view" id="v-suivi"><div class="bar"><a class="back" href="#administratif" aria-label="Retour" title="Retour"></a><button onclick="doPrint()">Imprimer</button></div><div class="sheet"><h2 style="text-align:center;margin:0 0 12px">SUIVI DES ATELIERS</h2><div style="overflow-x:auto"><input type="hidden" id="sv-pick"><table class="grid" id="suivi"></table></div></div></section>
 <section class="view" id="v-historique"><div class="bar"><a class="back" href="#administratif" aria-label="Retour" title="Retour"></a><button onclick="doPrint()">Imprimer</button></div><div class="sheet"><h2 style="text-align:center;margin:0 0 12px">SAUVEGARDE DES ATELIERS</h2><div style="overflow-x:auto"><table class="grid" id="hist"></table></div></div></section>
 <input type="file" id="v-cam" accept="image/*" capture="environment" style="display:none"><input type="file" id="v-imp" accept="image/*" style="display:none">
-<footer class="ft">Développé par Gilbert avec Claude – version <span id="ver">4.1</span></footer>
+<footer class="ft">Développé par Gilbert avec Claude – version <span id="ver">4.2</span></footer>
 <section class="view" id="v-velos"><div class="bar"><a class="back" href="#gestion-velos" aria-label="Retour" title="Retour"></a><button onclick="doPrint()">Imprimer</button></div><div class="sheet"><div class="vz"><div class="vzone" data-t="c"><h3 class="vlab np">FICHE VÉLOS CLIENT</h3><div class="vtop np"><input class="vs np" inputmode="numeric" maxlength="2" placeholder="N° du vélo" aria-label="Numéro du vélo (fiche vélos client)"><button class="vnew" id="fc-new">NOUVELLE FICHE CLIENT</button></div><div class="vcard"><div class="vtit"></div><img class="vimg" alt="Photo du vélo"><div class="vact np"><button class="vb" data-a="cam">📷 Prendre une photo</button><button class="vb" data-a="imp">📁 Importer</button><button class="vdel">Supprimer ce vélo</button><button class="vdok" style="display:none">Confirmer la suppression</button><button class="vdno" style="display:none">Annuler</button></div><div class="vmsg2 np"></div></div><div id="fc-none" class="np" style="display:none;text-align:center;margin:12px 0"><span></span> <button>Créer la fiche</button></div><div id="fc-wrap" style="display:none"><table class="fc"><colgroup><col style="width:30%"><col style="width:14%"><col style="width:20%"><col style="width:36%"></colgroup><tbody id="fcb"></tbody></table><div id="fc-note" class="np" style="display:none;text-align:center;font-size:14px;margin-top:8px">Saisissez le numéro du vélo (1 à 99) pour enregistrer la fiche.</div><div id="fc-act" class="np"><button id="fc-del">Supprimer la fiche</button><button id="fc-dok" style="display:none">Confirmer la suppression</button><button id="fc-dno" style="display:none">Annuler</button></div></div></div></div></div></section>
 <section class="view" id="v-velos-atelier"><div class="bar"><a class="back" href="#gestion-velos" aria-label="Retour" title="Retour"></a><button onclick="doPrint()">Imprimer</button></div><div class="sheet"><div class="vz"><div class="vzone" data-t="a"><h3 class="vlab np">FICHE VÉLOS ATELIER</h3><div class="vtop np"><input class="vs np" inputmode="numeric" maxlength="2" placeholder="N° du vélo" aria-label="Numéro du vélo (fiche vélos atelier)"><button class="vnew" id="fa-new">NOUVELLE FICHE ATELIER</button></div><div class="vcard"><div class="vtit"></div><img class="vimg" alt="Photo du vélo"><div class="vact np"><button class="vb" data-a="cam">📷 Prendre une photo</button><button class="vb" data-a="imp">📁 Importer</button><button class="vdel">Supprimer ce vélo</button><button class="vdok" style="display:none">Confirmer la suppression</button><button class="vdno" style="display:none">Annuler</button></div><div class="vmsg2 np"></div></div><div id="fa-none" class="np" style="display:none;text-align:center;margin:12px 0"><span></span> <button>Créer la fiche</button></div><div id="fa-wrap" style="display:none"><table class="fc fa"><colgroup><col style="width:30%"><col style="width:50%"><col style="width:20%"></colgroup><tbody id="fab"></tbody></table><div id="fa-note" class="np" style="display:none;text-align:center;font-size:14px;margin-top:8px">Saisissez le numéro du vélo (1 à 99) pour enregistrer la fiche.</div><div id="fa-act" class="np"><button id="fa-del">Supprimer la fiche</button><button id="fa-dok" style="display:none">Confirmer la suppression</button><button id="fa-dno" style="display:none">Annuler</button></div></div></div></div></div></section>
 <section class="view" id="v-modele-client"><div class="bar"><a class="back" href="#base" aria-label="Retour" title="Retour"></a><button onclick="doPrint()">Imprimer</button><button id="mc-clr">Tout effacer</button></div><div class="sheet"><table class="fc"><colgroup><col style="width:30%"><col style="width:14%"><col style="width:20%"><col style="width:36%"></colgroup><tbody id="mc"></tbody></table><p class="np" style="font-size:13px;color:#555;text-align:center">Modèle : les saisies ne sont pas enregistrées. Les prix viennent des tarifs de la base de données.</p></div></section>
@@ -749,9 +749,6 @@ box.style.marginTop="14px";st.style.cssText="font-size:14px;margin-top:6px";stP.
 var bC=mkbtn("Sauvegarde automatique : choisir le fichier"),bR=mkbtn("Reprendre la sauvegarde automatique",1),bCP=mkbtn("Sauvegarde automatique des photos : choisir le fichier"),bRP=mkbtn("Reprendre la sauvegarde des photos",1);
 bCP.style.marginTop="10px";
 box.appendChild(bC);box.appendChild(bR);box.appendChild(st);box.appendChild(bCP);box.appendChild(bRP);box.appendChild(stP);box.appendChild(info);
-var al=document.createElement("div");al.id="bkalert";al.style.cssText="display:none;position:sticky;top:0;z-index:55;background:#B91C1C;color:#fff;padding:10px 14px;font-size:15px;text-align:center;cursor:pointer";
-al.onclick=function(){location.hash="accueil"};document.body.insertBefore(al,document.body.firstChild);
-var cs=document.createElement("style");cs.textContent="@media print{#bkalert{display:none!important}}";document.head.appendChild(cs);
 function say(t){st.textContent=t}
 function sayP(t){stP.textContent=t}
 function hasPh(){try{return Object.keys(PH).length>0}catch(e){return false}}
@@ -760,13 +757,13 @@ var sE=STK.every(function(r){return!(r.i||r.ta||r.ty||r.c||r.m||r.d||r.e||r.pr||
 return fiches.length===0&&e(PL)&&e(ET)&&people.length===3&&!!people[0]&&people[0].p==="Prénom 1"&&e(FCL)&&e(FAL)&&sE&&aE&&(!SUIVI||SUIVI.length===0)}
 function renderInfo(){var o="Dernière sauvegarde réussie — données : "+fmt(TS.d);if(hasPh()||AHP)o+=" ; photos : "+fmt(TS.p);info.textContent=o;info.style.color=(AH&&TS.d&&Date.now()-TS.d>864e5)?"#B91C1C":""}
 function check(){if(!ready)return;renderInfo();var m=[],now=Date.now();
-if(!AH)m.push("Aucune sauvegarde automatique des données n’est configurée.");
+if(!AH)m.push("Aucune sauvegarde automatique n’est configurée : connectez-vous à Google ou choisissez un fichier à l’accueil.");
 else if(errD==="perm")m.push("L’autorisation d’écrire dans le fichier de sauvegarde est perdue.");
 else if(errD==="err")m.push("La dernière sauvegarde des données a échoué.");
 else if(errD==="empty")m.push("Les données de l’application sont vides : le fichier de sauvegarde n’a pas été écrasé.");
 else if(!TS.d||now-TS.d>864e5)m.push("Aucune sauvegarde des données depuis plus de 24 heures.");
 if(hasPh()){if(!AHP)m.push("La sauvegarde automatique des photos n’est pas configurée.");else if(errP==="perm")m.push("L’autorisation d’écrire dans le fichier des photos est perdue.");else if(errP==="err")m.push("La dernière sauvegarde des photos a échoué.")}
-if(m.length){al.textContent="⚠ "+m.join(" ")+" Touchez ici pour ouvrir l’accueil.";al.style.display=""}else al.style.display="none"}
+window.__fileMsgs=m;if(window.bkRender)bkRender()}
 function mkData(){return JSON.stringify({appli:"atelier-velo",version:1,date:new Date().toISOString().slice(0,10),people:people,fiches:fiches,planning:PL,entretiens:ET,suivi:SUIVI,historique:HIST,listes:LISTES,velos:VEL,tarifs:TAR,fichesclient:FCL,fichesatelier:FAL,stock:STK,archives:ARC},null,1)}
 function idb(){return new Promise(function(res,rej){var r=indexedDB.open("atelier_velo_auto",1);r.onupgradeneeded=function(){r.result.createObjectStore("h")};r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)}})}
 function hGet(k){return idb().then(function(db){return new Promise(function(res){var q=db.transaction("h").objectStore("h").get(k||"handle");q.onsuccess=function(){res(q.result||null)};q.onerror=function(){res(null)}})}).catch(function(){return null})}
@@ -804,8 +801,132 @@ hGet("handle").then(async function(h){
 if(h){AH=h;try{var p=await h.queryPermission({mode:"readwrite"});if(p==="granted"){say("Sauvegarde automatique active : "+h.name);await writeNow()}else{errD="perm";bR.style.display="";say("Fichier de sauvegarde : "+h.name+". Appuyez sur « Reprendre » pour l’activer.")}}catch(e){errD="err"}}
 var hp=await hGet("handlePhotos");
 if(hp){AHP=hp;try{var q=await hp.queryPermission({mode:"readwrite"});if(q==="granted"){sayP("Sauvegarde des photos active : "+hp.name)}else{errP="perm";bRP.style.display="";sayP("Fichier des photos : "+hp.name+". Appuyez sur « Reprendre la sauvegarde des photos » pour l’activer.")}}catch(e){errP="err"}}
-ready=true;check();
+ready=true;window.__fileReady=true;check();
 setInterval(function(){if(AH&&errD!=="perm")writeNow()},10800000);setInterval(check,600000);document.addEventListener("visibilitychange",function(){if(!document.hidden)check()})})})();
+(function(){
+if(window.self!==window.top||location.protocol!=="https:")return;
+var GCLIENT="942122623739-8furl2jomo2rd25u7h0reqqgk6caoq9u.apps.googleusercontent.com",
+GS="https://www.googleapis.com/auth/drive.appdata",
+FLAG="atelier_velo_google",HK="atelier_velo_google_hint",TSK="atelier_velo_gts",DK="atelier_velo_gdirty",PK="atelier_velo_gphotos",
+DATAF="atelier-velo-data.json",PHP="atelier-velo-ph-",
+gOn=false,gTok=null,gExp=0,gLoad=null,needLogin=false,busy=false,again=false,synced=false,lastErr="",restoreHint=false,offline=false,tmS=null,prog="",
+TS={g:0,d:0},dirty=false,GD={put:[],del:[]};
+try{gOn=localStorage.getItem(FLAG)==="1"}catch(e){}
+try{var t0=JSON.parse(localStorage.getItem(TSK)||"{}");TS.g=+t0.g||0;TS.d=+t0.d||0}catch(e){}
+try{dirty=localStorage.getItem(DK)==="1"}catch(e){}
+try{var g0=JSON.parse(localStorage.getItem(PK)||"{}");GD.put=Array.isArray(g0.put)?g0.put:[];GD.del=Array.isArray(g0.del)?g0.del:[]}catch(e){}
+function saveTS(){try{localStorage.setItem(TSK,JSON.stringify(TS))}catch(e){}}
+function saveGD(){try{localStorage.setItem(PK,JSON.stringify(GD))}catch(e){}}
+function setDirty(v){dirty=v;try{if(v)localStorage.setItem(DK,"1");else localStorage.removeItem(DK)}catch(e){}}
+function z2(n){return(n<10?"0":"")+n}
+function fmt(t){if(!t)return"jamais";var d=new Date(t);return z2(d.getDate())+"/"+z2(d.getMonth()+1)+" à "+d.getHours()+"h"+z2(d.getMinutes())}
+function dataEmpty(){function e(o){return!o||Object.keys(o).length===0}
+var sE=STK.every(function(r){return!(r.i||r.ta||r.ty||r.c||r.m||r.d||r.e||r.pr||r.v||r.p)}),aE=ARC.every(function(r){return!(r.n||r.t||r.m||r.y||r.ta||r.c||r.v||r.r||r.d||r.s||r.p)});
+return fiches.length===0&&e(PL)&&e(ET)&&people.length===3&&!!people[0]&&people[0].p==="Prénom 1"&&e(FCL)&&e(FAL)&&sE&&aE&&(!SUIVI||SUIVI.length===0)}
+function dataJson(){return JSON.stringify({appli:"atelier-velo",version:1,date:new Date().toISOString().slice(0,10),ts:Date.now(),people:people,fiches:fiches,planning:PL,entretiens:ET,suivi:SUIVI,historique:HIST,listes:LISTES,velos:VEL,tarifs:TAR,fichesclient:FCL,fichesatelier:FAL,stock:STK,archives:ARC})}
+function applyData(o){people=o.people;fiches=o.fiches;PL=(o.planning&&typeof o.planning==="object")?o.planning:{};ET=(o.entretiens&&typeof o.entretiens==="object")?o.entretiens:{};save();saveF();saveP();saveE();SUIVI=Array.isArray(o.suivi)?o.suivi:[];HIST=Array.isArray(o.historique)?o.historique:[];saveS();saveH();if(o.listes&&typeof o.listes==="object"){LISTES=o.listes;["marques","types","couleurs","tailles","paiements"].forEach(function(k){if(!Array.isArray(LISTES[k]))LISTES[k]=[]});saveL()}if(o.velos&&typeof o.velos==="object"){VEL=o.velos;saveV()}if(o.tarifs&&typeof o.tarifs==="object"){TAR=o.tarifs;saveT()}if(o.fichesclient&&typeof o.fichesclient==="object"){FCL=o.fichesclient;saveC()}if(o.fichesatelier&&typeof o.fichesatelier==="object"){FAL=o.fichesatelier;saveFA()}if(Array.isArray(o.stock)){STK=o.stock;saveSK()}if(Array.isArray(o.archives)){ARC=o.archives;saveA()}}
+/* ---------- connexion Google (jeton renouvelé sans fenêtre quand c'est possible) ---------- */
+function gFail(msg,kind){lastErr=msg;var e=new Error(msg);e.kind=kind||"api";throw e}
+function loadGIS(){if(window.google&&google.accounts&&google.accounts.oauth2)return Promise.resolve();if(gLoad)return gLoad;
+gLoad=new Promise(function(res,rej){var sc=document.createElement("script");sc.src="https://accounts.google.com/gsi/client";sc.async=true;sc.onload=res;sc.onerror=function(){gLoad=null;var e=new Error("net");e.kind="net";rej(e)};document.head.appendChild(sc)});return gLoad}
+function gHintGet(){try{return localStorage.getItem(HK)||""}catch(e){return""}}
+function getToken(){if(gTok&&Date.now()<gExp-60000)return Promise.resolve(gTok);
+return loadGIS().then(function(){return new Promise(function(res,rej){var base={client_id:GCLIENT,scope:GS},hh=gHintGet();if(hh)base.hint=hh;
+var tc=google.accounts.oauth2.initTokenClient(Object.assign(base,{callback:function(r){if(r&&r.access_token){gTok=r.access_token;gExp=Date.now()+(r.expires_in||3600)*1000;res(gTok)}else{var e=new Error("refus");e.kind=(r&&r.error==="access_denied")?"denied":"auth";rej(e)}},
+error_callback:function(er){var e=new Error("popup");e.kind=(er&&er.type==="popup_closed")?"denied":"popup";rej(e)}}));tc.requestAccessToken({prompt:""})})})}
+function gApi(url,opt,retry){return getToken().then(function(t){var o=Object.assign({},opt||{});o.headers=Object.assign({},(opt&&opt.headers)||{},{Authorization:"Bearer "+t});return fetch(url,o)}).then(function(r){if(r.status===401&&!retry){gTok=null;return gApi(url,opt,true)}return r})}
+function gCheck(r){if(r.ok)return r;if(r.status===401)gFail("connexion à Google expirée","auth");if(r.status===403)gFail("accès refusé par Google (autorisation retirée ou limite atteinte)");gFail("réponse de Google refusée (code "+r.status+")")}
+function gHint(){if(gHintGet())return Promise.resolve();return gApi("https://www.googleapis.com/drive/v3/about?fields="+encodeURIComponent("user(emailAddress)")).then(function(r){return r.ok?r.json():null}).then(function(j){var m=j&&j.user&&j.user.emailAddress;if(m&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)){try{localStorage.setItem(HK,m)}catch(e){}}}).catch(function(e){if(e&&(e.kind==="popup"||e.kind==="auth"||e.kind==="denied"))throw e})}
+/* ---------- fichiers dans le dossier privé de l'application ---------- */
+function gList(){var out=[];function page(tok){return gApi("https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&pageSize=1000&fields="+encodeURIComponent("nextPageToken,files(id,name)")+(tok?"&pageToken="+encodeURIComponent(tok):"")).then(gCheck).then(function(r){return r.json()}).then(function(j){out=out.concat((j.files||[]).filter(function(f){return f.name.indexOf("atelier-velo-")===0}));return j.nextPageToken?page(j.nextPageToken):out})}return page("")}
+function gUpload(name,json,id){if(id)return gApi("https://www.googleapis.com/upload/drive/v3/files/"+id+"?uploadType=media&fields=id",{method:"PATCH",headers:{"Content-Type":"application/json; charset=UTF-8"},body:json}).then(gCheck).then(function(r){return r.json()});
+var b="atelier"+Date.now()+Math.random().toString(36).slice(2,6),body="--"+b+"\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n"+JSON.stringify({name:name,parents:["appDataFolder"]})+"\r\n--"+b+"\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n"+json+"\r\n--"+b+"--";
+return gApi("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id",{method:"POST",headers:{"Content-Type":"multipart/related; boundary="+b},body:body}).then(gCheck).then(function(r){return r.json()})}
+function gDelete(id){return gApi("https://www.googleapis.com/drive/v3/files/"+id,{method:"DELETE"}).then(function(r){if(r.ok||r.status===404)return;gCheck(r)})}
+function gGet(id){return gApi("https://www.googleapis.com/drive/v3/files/"+id+"?alt=media").then(gCheck).then(function(r){return r.text()})}
+function pool(list,n,fn){var i=0,err=null;function w(){if(err||i>=list.length)return Promise.resolve();var x=list[i++];return fn(x).then(w,function(e){err=e})}var ws=[];for(var k=0;k<Math.min(n,list.length);k++)ws.push(w());return Promise.all(ws).then(function(){if(err)throw err})}
+/* ---------- synchronisation ---------- */
+async function gRun(){var files=await gList(),by={};files.forEach(function(f){by[f.name]=f.id});
+restoreHint=false;
+if(dirty||!TS.d||Date.now()-TS.d>12*3600e3){if(dataEmpty()){if(by[DATAF])restoreHint=true}else{await gUpload(DATAF,dataJson(),by[DATAF]);TS.d=Date.now();setDirty(false);saveTS()}}
+var keys=[];try{keys=Object.keys(PH)}catch(e){}
+var put={};GD.put.forEach(function(k){put[k]=1});
+var todo=keys.filter(function(k){return put[k]||!by[PHP+k+".json"]}),done=0;
+if(todo.length){prog="Photos : envoi 0/"+todo.length;gstat();
+await pool(todo,3,function(k){return gUpload(PHP+k+".json",JSON.stringify({k:k,v:PH[k]}),by[PHP+k+".json"]).then(function(){done++;prog="Photos : envoi "+done+"/"+todo.length;gstat();var ix=GD.put.indexOf(k);if(ix>=0){GD.put.splice(ix,1);saveGD()}})})}
+GD.put=[];saveGD();
+var dels=GD.del.slice();
+await pool(dels,3,function(k){var id=by[PHP+k+".json"];return(id&&keys.indexOf(k)<0?gDelete(id):Promise.resolve()).then(function(){var ix=GD.del.indexOf(k);if(ix>=0){GD.del.splice(ix,1);saveGD()}})});
+prog="";TS.g=Date.now();saveTS()}
+function pull(){if(!gOn)return;if(busy){again=true;return}busy=true;lastErr="";offline=false;
+gRun().then(function(){synced=true;needLogin=false}).catch(function(e){var k=e&&e.kind;prog="";
+if(k==="popup"||k==="auth")needLogin=true;else if(k==="denied"){needLogin=true;lastErr="connexion à Google refusée"}
+else if(k==="net"||(e&&e.name==="TypeError"))offline=true;else lastErr=(e&&e.message)||"erreur inconnue"}).then(function(){busy=false;gstat();if(again){again=false;pull()}})}
+function schedule(){if(!gOn)return;clearTimeout(tmS);tmS=setTimeout(pull,3000)}
+var prevAuto=window.autoSave;window.autoSave=function(){if(prevAuto)prevAuto.apply(this,arguments);setDirty(true);schedule()};
+["pPut","pDel"].forEach(function(n){var o=window[n];if(typeof o!=="function")return;window[n]=function(k){var r=o.apply(this,arguments);
+if(n==="pPut"){if(GD.put.indexOf(k)<0)GD.put.push(k);var ix=GD.del.indexOf(k);if(ix>=0)GD.del.splice(ix,1)}else{if(GD.del.indexOf(k)<0)GD.del.push(k);var ip=GD.put.indexOf(k);if(ip>=0)GD.put.splice(ip,1)}
+saveGD();schedule();return r}});
+/* ---------- bandeau d'alerte (Google, ou fichiers si Google n'est pas connecté) ---------- */
+var bn=document.createElement("div");bn.id="bkalert";bn.style.cssText="display:none;position:sticky;top:0;z-index:55;color:#fff;padding:10px 14px;font-size:15px;text-align:center;cursor:pointer";
+bn.onclick=function(){if(gOn&&needLogin&&!busy)pull();else location.hash="accueil"};document.body.insertBefore(bn,document.body.firstChild);
+var cs=document.createElement("style");cs.textContent="@media print{#bkalert{display:none!important}}";document.head.appendChild(cs);
+window.bkRender=function(){var red=[],amb=[],now=Date.now();
+if(gOn){if(restoreHint)red.push("Les données de l’application sont vides alors qu’une sauvegarde Google existe : appuyez sur « Restaurer depuis Google » à l’accueil.");
+if(lastErr)red.push("La dernière sauvegarde Google a échoué ("+lastErr+").");
+if(needLogin)amb.push("Sauvegarde Google en attente : touchez l’écran pour la reprendre.");
+else if(offline&&(dirty||GD.put.length||GD.del.length))amb.push("Hors connexion : la sauvegarde Google reprendra au retour du réseau.");
+if(TS.g&&now-TS.g>864e5)red.push("Aucune sauvegarde Google depuis plus de 24 heures.")}
+else{var fs=!!(window.showSaveFilePicker&&window.indexedDB);
+if(fs){if(!window.__fileReady){bn.style.display="none";return}(window.__fileMsgs||[]).forEach(function(m){red.push(m)})}
+else red.push("Aucune sauvegarde automatique n’est configurée : connectez-vous à Google depuis l’accueil.")}
+var all=red.concat(amb);if(!all.length){bn.style.display="none";return}
+bn.textContent="⚠ "+all.join(" ")+((gOn&&needLogin&&!red.length)?"":" Touchez ici pour ouvrir l’accueil.");bn.style.background=red.length?"#B91C1C":"#B45309";bn.style.display=""};
+/* ---------- zone « Google Drive » de l'accueil ---------- */
+var au=document.getElementById("au"),gg=document.createElement("div");
+gg.style.cssText="margin-top:14px;padding-top:10px;border-top:1px solid rgba(0,0,0,.15)";
+var ti=document.createElement("div");ti.textContent="Sauvegarde automatique dans Google Drive";ti.style.cssText="font-weight:bold;margin-bottom:6px";
+var bG=document.createElement("button"),bRs=document.createElement("button"),sG=document.createElement("div"),iG=document.createElement("div");
+bRs.textContent="Restaurer depuis Google";sG.style.cssText="font-size:14px;margin-top:6px";iG.style.cssText="font-size:14px;margin-top:6px";
+gg.appendChild(ti);gg.appendChild(bG);gg.appendChild(bRs);gg.appendChild(sG);gg.appendChild(iG);
+if(au&&au.parentNode)au.parentNode.insertBefore(gg,au);
+function gstat(){bG.textContent=gOn?"Se déconnecter de Google":"Se connecter à Google";
+var m;if(!gOn)m="Non connecté : vos données ne sont pas envoyées dans Google Drive.";
+else if(busy)m=prog||"Envoi vers Google Drive en cours…";
+else if(needLogin)m="Connexion à renouveler : touchez l’écran.";
+else if(lastErr)m="Échec de la dernière sauvegarde : "+lastErr;
+else if(offline)m="Hors connexion : l’envoi reprendra au retour du réseau.";
+else m="Connecté à Google Drive.";
+if(gOn&&(dirty||GD.put.length||GD.del.length)&&!busy)m+=" Des modifications attendent d’être envoyées.";
+sG.textContent=m;
+iG.textContent=gOn?"Dernière sauvegarde Google réussie : "+fmt(TS.g):"";
+iG.style.color=(gOn&&TS.g&&Date.now()-TS.g>864e5)?"#B91C1C":"";
+if(window.bkRender)bkRender()}
+bG.onclick=function(){if(gOn){var t=gTok;gOn=false;needLogin=false;gTok=null;synced=false;try{localStorage.removeItem(FLAG);localStorage.removeItem(HK)}catch(e){}
+try{if(t&&window.google&&google.accounts&&google.accounts.oauth2)google.accounts.oauth2.revoke(t,function(){})}catch(e){}gstat();sG.textContent="Déconnecté de Google. Vos données restent dans la tablette et dans votre Drive.";return}
+sG.textContent="Connexion à Google…";
+getToken().then(function(){return gHint()}).then(function(){gOn=true;needLogin=false;lastErr="";try{localStorage.setItem(FLAG,"1")}catch(e){}setDirty(true);synced=false;gstat();pull()}).catch(function(e){sG.textContent=(e&&e.kind==="denied")?"Connexion à Google annulée ou refusée. Rien n’a été modifié.":"Connexion à Google impossible pour le moment (vérifiez internet)."})};
+bRs.onclick=function(){sG.textContent="Recherche de la sauvegarde Google…";var files=[],o=null;
+getToken().then(function(){return gHint()}).then(gList).then(function(f){files=f;var df=f.filter(function(x){return x.name===DATAF})[0];if(!df)throw new Error("Aucune sauvegarde de l’application dans ce compte Google.");return gGet(df.id)}).then(function(t){try{o=JSON.parse(t)}catch(e){}
+if(!(o&&o.appli==="atelier-velo"&&Array.isArray(o.people)&&Array.isArray(o.fiches)))throw new Error("La sauvegarde Google est illisible.");
+var pf=files.filter(function(x){return x.name.indexOf(PHP)===0});
+sG.textContent="Remplacer toutes les données actuelles par la sauvegarde Google du "+o.date+" ("+pf.length+" photo"+(pf.length>1?"s":"")+") ? ";
+var y=document.createElement("button"),n=document.createElement("button");y.textContent="Oui, restaurer";n.textContent="Annuler";sG.appendChild(y);sG.appendChild(n);
+n.onclick=function(){gstat()};
+y.onclick=function(){sG.textContent="Restauration en cours…";var obj={},k=0,bad=0;
+applyData(o);clearTimeout(tmS);
+pool(pf,3,function(f){return gGet(f.id).then(function(t){var j=JSON.parse(t);if(j&&j.k){obj[j.k]=j.v}k++;sG.textContent="Restauration des photos : "+k+"/"+pf.length}).catch(function(){bad++})}).then(function(){
+if(bad){sG.textContent="Données restaurées, mais "+bad+" photo(s) n’ont pas pu être téléchargées. Les photos actuelles sont conservées : réessayez la restauration.";return}
+return(pf.length?restorePh(obj):Promise.resolve()).then(function(){gOn=true;try{localStorage.setItem(FLAG,"1")}catch(e){}setDirty(false);GD={put:[],del:[]};saveGD();TS.g=Date.now();TS.d=Date.now();saveTS();sG.textContent="Données restaurées, rechargement…";setTimeout(function(){location.reload()},800)})})}}).catch(function(e){sG.textContent=(e&&e.kind==="denied")?"Connexion à Google annulée ou refusée.":(e&&e.message)||"Restauration impossible."})};
+/* ---------- déclencheurs ---------- */
+document.addEventListener("visibilitychange",function(){if(gOn&&!document.hidden)pull();gstat()});
+window.addEventListener("online",function(){if(gOn)pull()});
+document.addEventListener("pointerup",function(){if(gOn&&needLogin&&!busy)pull()},true);
+setInterval(function(){if(gOn&&!needLogin&&!document.hidden&&(dirty||GD.put.length||GD.del.length))pull()},30000);
+setInterval(function(){if(gOn&&!needLogin&&!document.hidden)pull()},3*3600e3);
+setInterval(gstat,600000);
+setTimeout(function(){gstat();if(gOn)pull()},2500);
+gstat()})();
 (function(){var msg=document.getElementById("sv-msg"),txt=document.getElementById("sv-txt"),fi=document.getElementById("sv-file"),PEND=null,fr=true;try{fr=window.self!==window.top}catch(e){}
 function two(n){return(n<10?"0":"")+n}
 document.getElementById("sv-save").onclick=function(){var d=new Date(),st=d.getFullYear()+"-"+two(d.getMonth()+1)+"-"+two(d.getDate());var data=JSON.stringify({appli:"atelier-velo",version:1,date:st,people:people,fiches:fiches,planning:PL,entretiens:ET,suivi:SUIVI,historique:HIST,listes:LISTES,velos:VEL,photos:PH,tarifs:TAR,fichesclient:FCL,fichesatelier:FAL,stock:STK,archives:ARC},null,1);
