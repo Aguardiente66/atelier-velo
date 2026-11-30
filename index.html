@@ -271,7 +271,7 @@ p.vide{text-align:center;color:#6b6b72;font-size:18px}
 <section class="view" id="v-suivi"><div class="bar"><a class="back" href="#administratif" aria-label="Retour" title="Retour"></a><button onclick="doPrint()">Imprimer</button></div><div class="sheet"><h2 style="text-align:center;margin:0 0 12px">SUIVI DES ATELIERS</h2><div style="overflow-x:auto"><input type="hidden" id="sv-pick"><table class="grid" id="suivi"></table></div></div></section>
 <section class="view" id="v-historique"><div class="bar"><a class="back" href="#administratif" aria-label="Retour" title="Retour"></a><button onclick="doPrint()">Imprimer</button></div><div class="sheet"><h2 style="text-align:center;margin:0 0 12px">SAUVEGARDE DES ATELIERS</h2><div style="overflow-x:auto"><table class="grid" id="hist"></table></div></div></section>
 <input type="file" id="v-cam" accept="image/*" capture="environment" style="display:none"><input type="file" id="v-imp" accept="image/*" style="display:none">
-<footer class="ft">Développé par Gilbert avec Claude – version <span id="ver">4.2</span></footer>
+<footer class="ft">Développé par Gilbert avec Claude – version <span id="ver">4.3</span></footer>
 <section class="view" id="v-velos"><div class="bar"><a class="back" href="#gestion-velos" aria-label="Retour" title="Retour"></a><button onclick="doPrint()">Imprimer</button></div><div class="sheet"><div class="vz"><div class="vzone" data-t="c"><h3 class="vlab np">FICHE VÉLOS CLIENT</h3><div class="vtop np"><input class="vs np" inputmode="numeric" maxlength="2" placeholder="N° du vélo" aria-label="Numéro du vélo (fiche vélos client)"><button class="vnew" id="fc-new">NOUVELLE FICHE CLIENT</button></div><div class="vcard"><div class="vtit"></div><img class="vimg" alt="Photo du vélo"><div class="vact np"><button class="vb" data-a="cam">📷 Prendre une photo</button><button class="vb" data-a="imp">📁 Importer</button><button class="vdel">Supprimer ce vélo</button><button class="vdok" style="display:none">Confirmer la suppression</button><button class="vdno" style="display:none">Annuler</button></div><div class="vmsg2 np"></div></div><div id="fc-none" class="np" style="display:none;text-align:center;margin:12px 0"><span></span> <button>Créer la fiche</button></div><div id="fc-wrap" style="display:none"><table class="fc"><colgroup><col style="width:30%"><col style="width:14%"><col style="width:20%"><col style="width:36%"></colgroup><tbody id="fcb"></tbody></table><div id="fc-note" class="np" style="display:none;text-align:center;font-size:14px;margin-top:8px">Saisissez le numéro du vélo (1 à 99) pour enregistrer la fiche.</div><div id="fc-act" class="np"><button id="fc-del">Supprimer la fiche</button><button id="fc-dok" style="display:none">Confirmer la suppression</button><button id="fc-dno" style="display:none">Annuler</button></div></div></div></div></div></section>
 <section class="view" id="v-velos-atelier"><div class="bar"><a class="back" href="#gestion-velos" aria-label="Retour" title="Retour"></a><button onclick="doPrint()">Imprimer</button></div><div class="sheet"><div class="vz"><div class="vzone" data-t="a"><h3 class="vlab np">FICHE VÉLOS ATELIER</h3><div class="vtop np"><input class="vs np" inputmode="numeric" maxlength="2" placeholder="N° du vélo" aria-label="Numéro du vélo (fiche vélos atelier)"><button class="vnew" id="fa-new">NOUVELLE FICHE ATELIER</button></div><div class="vcard"><div class="vtit"></div><img class="vimg" alt="Photo du vélo"><div class="vact np"><button class="vb" data-a="cam">📷 Prendre une photo</button><button class="vb" data-a="imp">📁 Importer</button><button class="vdel">Supprimer ce vélo</button><button class="vdok" style="display:none">Confirmer la suppression</button><button class="vdno" style="display:none">Annuler</button></div><div class="vmsg2 np"></div></div><div id="fa-none" class="np" style="display:none;text-align:center;margin:12px 0"><span></span> <button>Créer la fiche</button></div><div id="fa-wrap" style="display:none"><table class="fc fa"><colgroup><col style="width:30%"><col style="width:50%"><col style="width:20%"></colgroup><tbody id="fab"></tbody></table><div id="fa-note" class="np" style="display:none;text-align:center;font-size:14px;margin-top:8px">Saisissez le numéro du vélo (1 à 99) pour enregistrer la fiche.</div><div id="fa-act" class="np"><button id="fa-del">Supprimer la fiche</button><button id="fa-dok" style="display:none">Confirmer la suppression</button><button id="fa-dno" style="display:none">Annuler</button></div></div></div></div></div></section>
 <section class="view" id="v-modele-client"><div class="bar"><a class="back" href="#base" aria-label="Retour" title="Retour"></a><button onclick="doPrint()">Imprimer</button><button id="mc-clr">Tout effacer</button></div><div class="sheet"><table class="fc"><colgroup><col style="width:30%"><col style="width:14%"><col style="width:20%"><col style="width:36%"></colgroup><tbody id="mc"></tbody></table><p class="np" style="font-size:13px;color:#555;text-align:center">Modèle : les saisies ne sont pas enregistrées. Les prix viennent des tarifs de la base de données.</p></div></section>
@@ -809,7 +809,7 @@ var GCLIENT="942122623739-8furl2jomo2rd25u7h0reqqgk6caoq9u.apps.googleuserconten
 GS="https://www.googleapis.com/auth/drive.appdata",
 FLAG="atelier_velo_google",HK="atelier_velo_google_hint",TSK="atelier_velo_gts",DK="atelier_velo_gdirty",PK="atelier_velo_gphotos",
 DATAF="atelier-velo-data.json",PHP="atelier-velo-ph-",
-gOn=false,gTok=null,gExp=0,gLoad=null,needLogin=false,busy=false,again=false,synced=false,lastErr="",restoreHint=false,offline=false,tmS=null,prog="",
+gOn=false,gTok=null,gExp=0,gLoad=null,needLogin=false,busy=false,again=false,synced=false,lastErr="",restoreHint=false,offline=false,tmS=null,prog="",denied=false,
 TS={g:0,d:0},dirty=false,GD={put:[],del:[]};
 try{gOn=localStorage.getItem(FLAG)==="1"}catch(e){}
 try{var t0=JSON.parse(localStorage.getItem(TSK)||"{}");TS.g=+t0.g||0;TS.d=+t0.d||0}catch(e){}
@@ -858,9 +858,9 @@ GD.put=[];saveGD();
 var dels=GD.del.slice();
 await pool(dels,3,function(k){var id=by[PHP+k+".json"];return(id&&keys.indexOf(k)<0?gDelete(id):Promise.resolve()).then(function(){var ix=GD.del.indexOf(k);if(ix>=0){GD.del.splice(ix,1);saveGD()}})});
 prog="";TS.g=Date.now();saveTS()}
-function pull(){if(!gOn)return;if(busy){again=true;return}busy=true;lastErr="";offline=false;
+function pull(){if(!gOn)return;if(busy){again=true;return}busy=true;lastErr="";offline=false;denied=false;
 gRun().then(function(){synced=true;needLogin=false}).catch(function(e){var k=e&&e.kind;prog="";
-if(k==="popup"||k==="auth")needLogin=true;else if(k==="denied"){needLogin=true;lastErr="connexion à Google refusée"}
+if(k==="popup"||k==="auth")needLogin=true;else if(k==="denied"){needLogin=true;denied=true}
 else if(k==="net"||(e&&e.name==="TypeError"))offline=true;else lastErr=(e&&e.message)||"erreur inconnue"}).then(function(){busy=false;gstat();if(again){again=false;pull()}})}
 function schedule(){if(!gOn)return;clearTimeout(tmS);tmS=setTimeout(pull,3000)}
 var prevAuto=window.autoSave;window.autoSave=function(){if(prevAuto)prevAuto.apply(this,arguments);setDirty(true);schedule()};
@@ -874,8 +874,6 @@ var cs=document.createElement("style");cs.textContent="@media print{#bkalert{dis
 window.bkRender=function(){var red=[],amb=[],now=Date.now();
 if(gOn){if(restoreHint)red.push("Les données de l’application sont vides alors qu’une sauvegarde Google existe : appuyez sur « Restaurer depuis Google » à l’accueil.");
 if(lastErr)red.push("La dernière sauvegarde Google a échoué ("+lastErr+").");
-if(needLogin)amb.push("Sauvegarde Google en attente : touchez l’écran pour la reprendre.");
-else if(offline&&(dirty||GD.put.length||GD.del.length))amb.push("Hors connexion : la sauvegarde Google reprendra au retour du réseau.");
 if(TS.g&&now-TS.g>864e5)red.push("Aucune sauvegarde Google depuis plus de 24 heures.")}
 else{var fs=!!(window.showSaveFilePicker&&window.indexedDB);
 if(fs){if(!window.__fileReady){bn.style.display="none";return}(window.__fileMsgs||[]).forEach(function(m){red.push(m)})}
@@ -893,7 +891,7 @@ if(au&&au.parentNode)au.parentNode.insertBefore(gg,au);
 function gstat(){bG.textContent=gOn?"Se déconnecter de Google":"Se connecter à Google";
 var m;if(!gOn)m="Non connecté : vos données ne sont pas envoyées dans Google Drive.";
 else if(busy)m=prog||"Envoi vers Google Drive en cours…";
-else if(needLogin)m="Connexion à renouveler : touchez l’écran.";
+else if(needLogin)m=denied?"Connexion à Google refusée ou annulée : touchez l’écran pour réessayer.":"Connexion à renouveler : touchez l’écran.";
 else if(lastErr)m="Échec de la dernière sauvegarde : "+lastErr;
 else if(offline)m="Hors connexion : l’envoi reprendra au retour du réseau.";
 else m="Connecté à Google Drive.";
